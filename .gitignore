@@ -1,0 +1,64 @@
+# Dependency directories
+node_modules/
+jspm_packages/
+web_modules/
+
+# Build outputs
+dist/
+build/
+frontend/dist/
+
+# Local env files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+backend/.env
+backend/.env.local
+backend/.env.test
+backend/.env.development
+backend/.env.production
+frontend/.env
+frontend/.env.local
+frontend/.env.development
+frontend/.env.production
+
+# Temporary and log files
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.DS_Store
+Thumbs.db
+tmp_pdf_images/
+coverage/
+backend/uploads/
+backend/public/uploads/
+backend/tmp/
+
+
+# Thư mục tài liệu và kiểm thử
+docs/
+UI_test/
+
+# Các file tài liệu cá nhân
+.agents/
+reports/
+tools/
+AGENTS.md
+nghiepvu.md
+presentation_plan.md
+/projects/
+/reports/
+MANAGEMENT_PROJECT_GAP_ANALYSIS.md
+
+# Docker & Hugging Face deployment files
+backend/Dockerfile
+backend/.dockerignore
+backend/README.md
+
+presentation/

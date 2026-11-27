@@ -1,0 +1,321 @@
+@import "tailwindcss";
+
+/* ============================================================
+   EPISTEME DESIGN SYSTEM — Dark Mode (default)
+   ============================================================ */
+:root,
+[data-theme="dark"] {
+  --font-geist: var(--font-be-vietnam), "Segoe UI", Roboto, Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-geist-mono: var(--font-mono), "Cascadia Code", Consolas, ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+
+  /* Backgrounds */
+  --bg-base:      #09090f;
+  --bg-surface:   #101018;
+  --bg-raised:    #18182a;
+  --bg-hover:     #1e1e30;
+
+  /* Surface variants */
+  --surface:        #101018;
+  --surface-sunken: #09090f;
+
+  /* Borders */
+  --border:       #242438;
+  --border-light: #2e2e48;
+
+  /* Accent — Phenikaa Electric Blue */
+  --accent:       #4f8ef7;
+  --accent-dim:   #3a6fd4;
+  --accent-glow:  rgba(79, 142, 247, 0.12);
+  --accent-text:  #8ab8fa;
+
+  /* Text */
+  --text-primary:   #ededf5;
+  --text-secondary: #9898b0;
+  --text-muted:     #5a5a72;
+
+  /* Semantic */
+  --success:    #22c55e;
+  --success-bg: rgba(34, 197, 94, 0.1);
+  --warning:    #f59e0b;
+  --warning-bg: rgba(245, 158, 11, 0.1);
+  --error:      #ef4444;
+  --error-bg:   rgba(239, 68, 68, 0.1);
+  --info:       #4f8ef7;
+  --info-bg:    rgba(79, 142, 247, 0.1);
+
+  /* Radius */
+  --radius-sm:   6px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-full: 9999px;
+
+  /* Layout */
+  --sidebar-width: 240px;
+  --header-height: 60px;
+
+  color-scheme: dark;
+}
+
+/* ============================================================
+   EPISTEME DESIGN SYSTEM — Light Mode
+   ============================================================ */
+[data-theme="light"] {
+  /* Backgrounds */
+  --bg-base:    #f4f5f9;
+  --bg-surface: #ffffff;
+  --bg-raised:  #eef0f6;
+  --bg-hover:   #e8eaf2;
+
+  /* Surface variants */
+  --surface:        #ffffff;
+  --surface-sunken: #f4f5f9;
+
+  /* Borders */
+  --border:       #dde0ec;
+  --border-light: #c8ccdc;
+
+  /* Accent */
+  --accent:      #2d6edb;
+  --accent-dim:  #1f54b5;
+  --accent-glow: rgba(45, 110, 219, 0.1);
+  --accent-text: #1d4ed8;
+
+  /* Text */
+  --text-primary:   #13131f;
+  --text-secondary: #4b4b6a;
+  --text-muted:     #8888aa;
+
+  /* Semantic */
+  --success:    #16a34a;
+  --success-bg: rgba(22, 163, 74, 0.1);
+  --warning:    #d97706;
+  --warning-bg: rgba(217, 119, 6, 0.1);
+  --error:      #dc2626;
+  --error-bg:   rgba(220, 38, 38, 0.1);
+  --info:       #2d6edb;
+  --info-bg:    rgba(45, 110, 219, 0.1);
+
+  color-scheme: light;
+}
+
+/* ============================================================
+   BASE RESET
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ============================================================
+   TYPOGRAPHY UTILITIES
+   ============================================================ */
+.text-display {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.text-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.text-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.font-mono {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* ============================================================
+   SELECTION
+   ============================================================ */
+::selection {
+  background-color: var(--accent-glow);
+  color: var(--accent-text);
+}
+
+/* ============================================================
+   FOCUS RING
+   ============================================================ */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   RESPONSIVE — Mobile sidebar
+   ============================================================ */
+@media (max-width: 768px) {
+  .mobile-menu-btn {
+    display: flex !important;
+  }
+
+  .dashboard-sidebar {
+    width: min(82vw, 300px) !important;
+    transform: translateX(-105%);
+    transition: transform 0.22s ease !important;
+    box-shadow: 24px 0 60px rgba(0, 0, 0, 0.32);
+  }
+
+  .dashboard-sidebar[data-mobile-open="true"] {
+    transform: translateX(0);
+  }
+
+  .dashboard-sidebar > div:last-child {
+    display: none !important;
+  }
+
+  .dashboard-sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    border: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+    cursor: pointer;
+  }
+
+  .dashboard-shell {
+    margin-left: 0 !important;
+  }
+
+  .dashboard-header {
+    padding: 0 14px !important;
+  }
+
+  .dashboard-user-area {
+    gap: 8px !important;
+  }
+
+  .dashboard-user-meta {
+    display: none !important;
+  }
+
+  .dashboard-main {
+    max-width: none !important;
+    padding: 16px !important;
+    overflow-x: hidden;
+  }
+
+  .dashboard-main .text-display {
+    font-size: 23px;
+    line-height: 1.22;
+    text-wrap: balance;
+  }
+
+  .dashboard-main [style*="grid-template-columns"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .dashboard-main form[style*="display: flex"] {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .dashboard-main form [style*="width: 180px"],
+  .dashboard-main form [style*="min-width: 240px"],
+  .dashboard-main form [style*="max-width: 420px"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  .dashboard-main [style*="justify-content: space-between"][style*="align-items: flex-start"] {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .dashboard-main [style*="justify-content: flex-end"][style*="gap"] {
+    flex-wrap: wrap !important;
+  }
+
+  .dashboard-main table {
+    min-width: 720px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 13px;
+  }
+
+  .dashboard-main {
+    padding: 12px !important;
+  }
+
+  .dashboard-main [style*="padding: 24px"],
+  .dashboard-main [style*="padding: 20px"] {
+    padding: 16px !important;
+  }
+
+  .dashboard-main [style*="grid-template-columns: 36px"] {
+    grid-template-columns: 32px minmax(0, 1fr) !important;
+  }
+
+  .dashboard-main [style*="grid-template-columns: 36px"] > span {
+    grid-column: 2;
+  }
+}
+
+/* Force-hide Next.js Dev tools overlays on all pages including error pages */
+nextjs-portal,
+#nextjs-dev-overlay,
+.nextjs-container,
+[data-nextjs-dialog-overlay],
+button[aria-label="Open Next.js Dev Tools"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
